@@ -152,7 +152,14 @@ public class LootFilter extends JavaPlugin implements Listener, TabCompleter {
 
                         // Check if the player has any preferences
                         if (playerPickupPreferences.containsKey(playerId)) {
-                            playerPickupPreferences.get(playerId).remove(material);
+                            Set<Material> preferences = playerPickupPreferences.get(playerId);
+                            preferences.remove(material);
+
+                            // Remove the player's entry entirely if their list is empty
+                            if (preferences.isEmpty()) {
+                                playerPickupPreferences.remove(playerId);
+                            }
+
                             player.sendMessage("§aRemoved " + material.toString() + " from your pickup list.");
                         } else {
                             player.sendMessage("§cYou don't have any materials in your pickup list.");
